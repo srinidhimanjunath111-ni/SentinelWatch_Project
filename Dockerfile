@@ -6,6 +6,10 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libexpat1 \
+    && rm -rf /var/lib/apt/lists/*
+
 COPY requirements-core.txt requirements-operational.txt ./
 RUN pip install --index-url https://download.pytorch.org/whl/cpu torch \
     && pip install -r requirements-operational.txt
