@@ -2,18 +2,14 @@ services:
   - type: web
     name: sentinelwatch
     runtime: docker
-    plan: standard
+    plan: free
     healthCheckPath: /api/health
     envVars:
       - key: SENTINELWATCH_ADMIN_PASSWORD
         generateValue: true
       - key: DATABASE_URL
-        value: sqlite:////var/data/instance/sentinelwatch.db
+        value: sqlite:///./instance/sentinelwatch.db
       - key: STORAGE_DIR
-        value: /var/data/storage
+        value: storage
       - key: LOG_DIR
-        value: /var/data/logs
-    disk:
-      name: sentinelwatch-data
-      mountPath: /var/data
-      sizeGB: 5
+        value: logs
